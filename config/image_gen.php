@@ -7,6 +7,19 @@ return [
         'base_url' => env('ZAI_BASE_URL', 'https://api.z.ai/api/paas/v4'),
         'timeout_seconds' => env('ZAI_TIMEOUT_SECONDS', 30),
     ],
+    'cogview' => [
+        'model' => env('ZAI_COGVIEW_MODEL', 'cogview-4-250304'),
+        'size' => [
+            'min' => 512,
+            'max' => 2048,
+            'divisible_by' => 32,
+            'max_pixels' => 2 ** 22,
+            'allow_custom' => true,
+            'presets' => [
+                '1024x1024',
+            ],
+        ],
+    ],
     'openai' => [
         'api_key' => env('OPENAI_API_KEY'),
         'base_url' => env('OPENAI_BASE_URL', 'https://api.openai.com/v1'),

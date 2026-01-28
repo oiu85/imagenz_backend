@@ -5,6 +5,7 @@ namespace App\Presentation\Http\Controllers\Api\V1;
 use App\Application\ImageGen\DTO\CreateImageJobInput;
 use App\Application\ImageGen\DTO\ListImageJobsInput;
 use App\Application\ImageGen\UseCases\CreateImageJob;
+use App\Application\ImageGen\UseCases\CreateCogViewImageJob;
 use App\Application\ImageGen\UseCases\DeleteImageJob;
 use App\Application\ImageGen\UseCases\GetImageJob;
 use App\Application\ImageGen\UseCases\ListImageJobs;
@@ -22,6 +23,31 @@ final class ImageJobController extends Controller
     public function store(
         CreateImageJobRequest $request,
         CreateImageJob $useCase
+    ): JsonResponse {
+        $userId = $this->resolveUserId($request) ?? Str::uuid()->toString();
+
+        try {
+            $result = $useCase->handle(
+                new CreateImageJobInput(
+                    $userId,
+                    (string) $request->input('prompt'),
+                    (string) $request->input('size'),
+                    $request->input('quality'),
+                    $request->input('idempotency_key')
+                )
+            );
+        } catch (\InvalidArgumentException $exception) {
+            return response()->json([
+                'message' => $exception->getMessage(),
+            ], 422);
+        }
+
+        return response()->json(new ImageJobResource($result->job()), 201);
+    }
+
+    public function storeCogView(
+        CreateImageJobRequest $request,
+        CreateCogViewImageJob $useCase
     ): JsonResponse {
         $userId = $this->resolveUserId($request) ?? Str::uuid()->toString();
 

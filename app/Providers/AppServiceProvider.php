@@ -7,10 +7,12 @@ use App\Application\ImageGen\Ports\IdGenerator;
 use App\Application\ImageGen\Ports\ImageJobDispatcher;
 use App\Application\ImageGen\Ports\ImageProviderClient;
 use App\Application\ImageGen\Ports\ImageStorage;
+use App\Application\ImageGen\Ports\SyncImageProviderClient;
 use App\Domain\ImageGen\Repositories\ImageJobRepository;
 use App\Domain\ImageGen\Services\ImagePolicy;
 use App\Infrastructure\ImageGen\Clock\SystemClock;
 use App\Infrastructure\ImageGen\Id\UuidGenerator;
+use App\Infrastructure\ImageGen\Providers\CogViewImageProviderClient;
 use App\Infrastructure\ImageGen\Providers\OpenAiImageProviderClient;
 use App\Infrastructure\ImageGen\Providers\ZaiImageProviderClient;
 use App\Infrastructure\ImageGen\Queue\LaravelImageJobDispatcher;
@@ -41,6 +43,10 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(Clock::class, SystemClock::class);
         $this->app->bind(IdGenerator::class, UuidGenerator::class);
         $this->app->bind(ImageJobDispatcher::class, LaravelImageJobDispatcher::class);
+        $this->app->bind(
+            SyncImageProviderClient::class,
+            CogViewImageProviderClient::class
+        );
         $this->app->singleton(ImagePolicy::class);
     }
 

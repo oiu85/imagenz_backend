@@ -35,6 +35,7 @@ final class CreateImageJobRequest extends FormRequest
             ],
             'size' => ['required', 'string', 'max:32'],
             'quality' => ['nullable', 'in:hd'],
+            'model' => ['nullable', 'string', 'max:64'],
             'user_id' => ['nullable', 'string', 'min:6', 'max:128'],
             'idempotency_key' => ['nullable', 'string', 'max:128'],
         ];
